@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bmdmcssu2oknv"]
 
 [ext_resource type="Texture2D" uid="uid://2wnsx3cta3vb" path="res://Gatavais_assets_TEST/sprites/world_tileset.png" id="1_1auu4"]
-[ext_resource type="PackedScene" uid="uid://bgtcoxqe7wnnq" path="res://nodes/balva.tscn" id="2_m0f7k"]
+[ext_resource type="PackedScene" uid="uid://bgtcoxqe7wnnq" path="res://balva.tscn" id="2_m0f7k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m0f7k"]
 texture = ExtResource("1_1auu4")
