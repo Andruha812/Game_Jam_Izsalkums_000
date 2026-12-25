@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://fauqbl2008v7"]
+
+[ext_resource type="Texture2D" uid="uid://by5fhvv7vm77l" path="res://Gatavais_assets_TEST/sprites/knight.png" id="1_arvow"]
+
+[node name="Control" type="Control" unique_id=758246031]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2037078681]
+
+[node name="headline" type="BoxContainer" parent="." unique_id=1224000342]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 163.0
+grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="headline" unique_id=97325749]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="headline/Panel" unique_id=445246753]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -34.5
+offset_right = 225.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.82, 1)
+theme_override_font_sizes/font_size = 60
+text = "ＩＺＳＡＬＫＵＭＳ"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=790487767]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=742808346]
+layout_mode = 2
+text = "LOAD game"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=677415108]
+layout_mode = 2
+text = "NEW game"
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1188554734]
+layout_mode = 2
+text = "quit :("
+
+[node name="bg_main_menu" type="TextureRect" parent="." unique_id=1511814703]
+z_index = -1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_arvow")
+flip_h = true
