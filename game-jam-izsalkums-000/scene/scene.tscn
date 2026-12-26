@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://2wnsx3cta3vb" path="res://Gatavais_assets_TEST/sprites/world_tileset.png" id="1_1d18f"]
 [ext_resource type="PackedScene" uid="uid://bgtcoxqe7wnnq" path="res://scene/balva.tscn" id="2_c7c3h"]
+[ext_resource type="PackedScene" uid="uid://c2b55r2muijwa" path="res://nodes/healthbar_boss.tscn" id="3_vr40t"]
+[ext_resource type="PackedScene" uid="uid://dmx32enf6jd1y" path="res://nodes/healthbar_player.tscn" id="4_3sd7b"]
+[ext_resource type="PackedScene" uid="uid://tikk2par6xth" path="res://nodes/menu_button.tscn" id="5_sol34"]
+[ext_resource type="PackedScene" uid="uid://btud0woswgkut" path="res://nodes/boss.tscn" id="6_3c50b"]
+[ext_resource type="PackedScene" uid="uid://b14oql5g17lc" path="res://nodes/player.tscn" id="7_fetjp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m0f7k"]
 texture = ExtResource("1_1d18f")
@@ -169,3 +174,27 @@ position = Vector2(8, -56)
 
 [node name="balva6" parent="." unique_id=1237053491 instance=ExtResource("2_c7c3h")]
 position = Vector2(40, -56)
+
+[node name="Control" parent="." unique_id=672240337 instance=ExtResource("3_vr40t")]
+offset_left = -1.0
+offset_top = -96.0
+offset_right = -1.0
+offset_bottom = -96.0
+
+[node name="Control2" parent="." unique_id=1427411193 instance=ExtResource("4_3sd7b")]
+offset_left = -1.0
+offset_top = 95.0
+offset_right = -1.0
+offset_bottom = 95.0
+
+[node name="menu button" parent="." unique_id=785424419 instance=ExtResource("5_sol34")]
+offset_left = -168.0
+offset_top = -94.0
+offset_right = -168.0
+offset_bottom = -94.0
+
+[node name="boss" parent="." unique_id=2052340249 instance=ExtResource("6_3c50b")]
+position = Vector2(0, -23)
+
+[node name="player" parent="." unique_id=1794127003 instance=ExtResource("7_fetjp")]
+position = Vector2(0, 38)
