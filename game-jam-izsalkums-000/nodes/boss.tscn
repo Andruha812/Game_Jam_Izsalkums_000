@@ -1,7 +1,52 @@
 [gd_scene format=3 uid="uid://btud0woswgkut"]
 
+[ext_resource type="Texture2D" uid="uid://dwb31w5wq7827" path="res://Gatavais_assets_TEST/sprites/slime_green.png" id="1_kjr47"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3s3x"]
+atlas = ExtResource("1_kjr47")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u8du"]
+atlas = ExtResource("1_kjr47")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5ef3"]
+atlas = ExtResource("1_kjr47")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xlcg"]
+atlas = ExtResource("1_kjr47")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_usqqo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3s3x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u8du")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5ef3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xlcg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h14w5"]
+size = Vector2(14, 12)
+
 [node name="boss" type="CharacterBody2D" unique_id=2052340249]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=681260382]
+sprite_frames = SubResource("SpriteFrames_usqqo")
+frame_progress = 0.7947815
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055530674]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_h14w5")
