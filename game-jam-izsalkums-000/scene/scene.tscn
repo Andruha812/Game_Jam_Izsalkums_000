@@ -197,4 +197,4 @@ offset_bottom = -94.0
 position = Vector2(0, 38)
 
 [node name="boss" parent="." unique_id=2052340249 instance=ExtResource("6_3c50b")]
-position = Vector2(0, -24)
+position = Vector2(0, -31)
