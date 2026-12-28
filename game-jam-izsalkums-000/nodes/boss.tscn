@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btud0woswgkut"]
 
 [ext_resource type="Texture2D" uid="uid://dwb31w5wq7827" path="res://Gatavais_assets_TEST/sprites/slime_green.png" id="1_kjr47"]
+[ext_resource type="Script" uid="uid://ckkvc3kk7qhdp" path="res://scripts/boss.gd" id="1_p3s3x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p3s3x"]
 atlas = ExtResource("1_kjr47")
@@ -41,7 +42,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h14w5"]
 size = Vector2(14, 12)
 
-[node name="boss" type="CharacterBody2D" unique_id=2052340249]
+[node name="boss" type="CharacterBody2D" unique_id=2052340249 groups=["boss"]]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_p3s3x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=681260382]
 sprite_frames = SubResource("SpriteFrames_usqqo")
