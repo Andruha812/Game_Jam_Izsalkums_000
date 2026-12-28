@@ -18,6 +18,6 @@ func _physics_process(_delta: float) -> void:
 	if position.x <= min_x:
 		position.x = min_x
 		direction = true
-	if position.x >= max_x:
+	elif position.x >= max_x:
 		position.x = max_x
 		direction = false
