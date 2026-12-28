@@ -1,20 +1,24 @@
 extends CharacterBody2D
 
-@export var speed: float = 80.0
-@export var min_x: float = -150
-@export var max_x: float = 150
+@export var speed: float = 70.0
+@export var min_x: float = -110
+@export var max_x: float = 110
 var direction: bool = false #true pa labi #false pa kreisi
-@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation: AnimationPlayer = $AnimationPlayer
 
 func _physics_process(_delta: float) -> void:
 	velocity.y = 0
 	if direction == true:
 		velocity.x = speed
-		animation.flip_h = false
 	else:
 		velocity.x = -speed
-		animation.flip_h = true
 	move_and_slide()
+	if velocity.x != 0:
+		if animation.current_animation!="Walk":
+			animation.play("Walk")
+	else:
+		if animation.current_animation!="Idle":
+			animation.play("Idle")
 	if position.x <= min_x:
 		position.x = min_x
 		direction = true
