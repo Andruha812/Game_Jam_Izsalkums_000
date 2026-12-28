@@ -143,6 +143,12 @@ sources/0 = SubResource("TileSetAtlasSource_m0f7k")
 
 [node name="Node2D" type="Node2D" unique_id=1520109032]
 
+[node name="menu button" parent="." unique_id=818145905 instance=ExtResource("5_sol34")]
+
+[node name="healthbar_boss" parent="." unique_id=632229010 instance=ExtResource("3_vr40t")]
+
+[node name="healthbar_player" parent="." unique_id=1321024772 instance=ExtResource("4_3sd7b")]
+
 [node name="borders" type="TileMap" parent="." unique_id=47466848]
 tile_set = SubResource("TileSet_ssl81")
 format = 2
@@ -174,24 +180,6 @@ position = Vector2(8, -56)
 
 [node name="balva6" parent="." unique_id=1237053491 instance=ExtResource("2_c7c3h")]
 position = Vector2(40, -56)
-
-[node name="Control" parent="." unique_id=672240337 instance=ExtResource("3_vr40t")]
-offset_left = -1.0
-offset_top = -96.0
-offset_right = -1.0
-offset_bottom = -96.0
-
-[node name="Control2" parent="." unique_id=1427411193 instance=ExtResource("4_3sd7b")]
-offset_left = -1.0
-offset_top = 95.0
-offset_right = -1.0
-offset_bottom = 95.0
-
-[node name="menu button" parent="." unique_id=785424419 instance=ExtResource("5_sol34")]
-offset_left = -168.0
-offset_top = -94.0
-offset_right = -168.0
-offset_bottom = -94.0
 
 [node name="player" parent="." unique_id=1794127003 instance=ExtResource("7_fetjp")]
 position = Vector2(0, 38)
