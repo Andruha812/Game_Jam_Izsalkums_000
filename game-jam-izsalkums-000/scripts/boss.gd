@@ -22,37 +22,45 @@ enum Status{MOVE, PHASE_CHANGE, DEAD}
 var current_phase: Phase = Phase.PHASE_1
 var current_status: Status = Status.MOVE
 
+func change_phase(new_phase: Phase):
+	current_phase = new_phase
+	phase_change.emit(current_phase)
+	if new_phase == Phase.PHASE_2:
+		base_color = Color.ORANGE
+	elif new_phase == Phase.PHASE_3:
+		base_color = Color.ORANGE_RED
+	invincible = true
+	current_status = Status.PHASE_CHANGE
+	sprites.modulate = Color.RED
+	await get_tree().create_timer(1.0).timeout
+	if current_status == Status.DEAD:
+		return
+	invincible = false
+	sprites.modulate = base_color
+	current_status = Status.MOVE
+
 func take_damage(amount: float):
 	if current_status == Status.DEAD or invincible == true:
 		return
 	current_hp -= amount
-	hp_change.emit(current_hp, max_hp)
 	if (current_hp <= 0):
 		current_hp=0
 		current_status = Status.DEAD
+		hp_change.emit(current_hp, max_hp)
 		dead.emit()
 		print("Miris!")
+		return
 	else:
 		var hp_ratio = current_hp / max_hp
 		if hp_ratio <= 0.33 && current_phase != Phase.PHASE_3:
-			current_phase = Phase.PHASE_3
-			phase_change.emit(current_phase)
-			sprites.modulate = Color.RED
-			invincible = true
-			await get_tree().create_timer(1.0).timeout
-			invincible = false
-			sprites.modulate = base_color
+			change_phase(Phase.PHASE_3)
 		elif hp_ratio <= 0.66 && current_phase == Phase.PHASE_1:
-			current_phase = Phase.PHASE_2
-			phase_change.emit(current_phase)
-			sprites.modulate = Color.RED
-			invincible = true
-			await get_tree().create_timer(1.0).timeout
-			invincible = false
-			sprites.modulate = base_color
-	sprites.modulate = Color.RED
-	await get_tree().create_timer(0.1).timeout
-	sprites.modulate = base_color
+			change_phase(Phase.PHASE_2)
+	hp_change.emit(current_hp, max_hp)
+	if current_status == Status.MOVE:
+		sprites.modulate = Color.RED
+		await get_tree().create_timer(0.1).timeout
+		sprites.modulate = base_color
 	
 func _ready() -> void:
 	current_hp = max_hp
@@ -91,3 +99,9 @@ func _physics_process(_delta: float) -> void:
 	elif position.x >= max_x:
 		position.x = max_x
 		direction = false
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_accept"):
+		take_damage(35)
+		print(current_hp)
+		print(current_phase)
