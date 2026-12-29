@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bmdmcssu2oknv"]
 
-[ext_resource type="Texture2D" uid="uid://2wnsx3cta3vb" path="res://Gatavais_assets_TEST/sprites/world_tileset.png" id="1_1auu4"]
-[ext_resource type="PackedScene" uid="uid://bgtcoxqe7wnnq" path="res://balva.tscn" id="2_m0f7k"]
-[ext_resource type="Texture2D" uid="uid://dauvun75ns68w" path="res://sprites/grida.jpg" id="3_3253y"]
+[ext_resource type="Texture2D" uid="uid://2wnsx3cta3vb" path="res://Gatavais_assets_TEST/sprites/world_tileset.png" id="1_c7c3h"]
+[ext_resource type="PackedScene" uid="uid://bgtcoxqe7wnnq" path="res://scene/balva.tscn" id="2_31dbv"]
+[ext_resource type="Texture2D" uid="uid://dauvun75ns68w" path="res://sprites/grida.jpg" id="3_muqyd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m0f7k"]
-texture = ExtResource("1_1auu4")
+texture = ExtResource("1_c7c3h")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -148,22 +148,22 @@ layer_0/tile_data = PackedInt32Array(-327691, 0, 1, -262155, 0, 1, -196619, 0, 1
 [node name="Camera2D" type="Camera2D" parent="." unique_id=527980123]
 zoom = Vector2(3.425, 3.425)
 
-[node name="balva" parent="." unique_id=1149488 instance=ExtResource("2_m0f7k")]
+[node name="balva" parent="." unique_id=1149488 instance=ExtResource("2_31dbv")]
 position = Vector2(-40, -72)
 
-[node name="balva2" parent="." unique_id=860078118 instance=ExtResource("2_m0f7k")]
+[node name="balva2" parent="." unique_id=860078118 instance=ExtResource("2_31dbv")]
 position = Vector2(-8, -72)
 
-[node name="balva3" parent="." unique_id=1782804770 instance=ExtResource("2_m0f7k")]
+[node name="balva3" parent="." unique_id=1782804770 instance=ExtResource("2_31dbv")]
 position = Vector2(24, -72)
 
-[node name="balva4" parent="." unique_id=526677623 instance=ExtResource("2_m0f7k")]
+[node name="balva4" parent="." unique_id=526677623 instance=ExtResource("2_31dbv")]
 position = Vector2(-24, -56)
 
-[node name="balva5" parent="." unique_id=1016455225 instance=ExtResource("2_m0f7k")]
+[node name="balva5" parent="." unique_id=1016455225 instance=ExtResource("2_31dbv")]
 position = Vector2(8, -56)
 
-[node name="balva6" parent="." unique_id=1237053491 instance=ExtResource("2_m0f7k")]
+[node name="balva6" parent="." unique_id=1237053491 instance=ExtResource("2_31dbv")]
 position = Vector2(40, -56)
 
 [node name="grida" type="TextureRect" parent="." unique_id=2023909505]
@@ -182,4 +182,4 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_3253y")
+texture = ExtResource("3_muqyd")
