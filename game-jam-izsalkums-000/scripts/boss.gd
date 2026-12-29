@@ -78,9 +78,10 @@ func _physics_process(_delta: float) -> void:
 	else:
 		velocity.x = 0
 	move_and_slide()
-	if velocity.x != 0:
-		if animation.current_animation!="Walk":
-			animation.play("Walk")
+	if velocity.x > 0:
+		animation.play_backwards("Walk")
+	elif velocity.x < 0:
+		animation.play("Walk")
 	else:
 		if animation.current_animation!="Idle":
 			animation.play("Idle")
