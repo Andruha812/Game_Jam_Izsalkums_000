@@ -10,15 +10,18 @@ signal dead
 @export var min_x: float = -110
 @export var max_x: float = 110
 @export var max_hp: float = 300
+@export var projectile: PackedScene
 var direction: bool = false #true pa labi #false pa kreisi
 var current_hp: float
 var invincible: bool = false 
 var base_color = Color.WHITE
 @onready var animation: AnimationPlayer = $AnimationPlayer
 @onready var sprites: Node2D = $Sprites
+@onready var attacktimer: Timer = $Attacktimer
+
 
 enum Phase{PHASE_1, PHASE_2, PHASE_3}
-enum Status{MOVE, PHASE_CHANGE, DEAD}
+enum Status{MOVE, PHASE_CHANGE, DEAD, TELEGRAPH, ATTACK}
 var current_phase: Phase = Phase.PHASE_1
 var current_status: Status = Status.MOVE
 
@@ -46,6 +49,7 @@ func take_damage(amount: float):
 	if (current_hp <= 0):
 		current_hp=0
 		current_status = Status.DEAD
+		attacktimer.stop()
 		hp_change.emit(current_hp, max_hp)
 		dead.emit()
 		print("Miris!")
@@ -106,3 +110,41 @@ func _unhandled_input(_event: InputEvent) -> void:
 		take_damage(35)
 		print(current_hp)
 		print(current_phase)
+
+
+func _on_attacktimer_timeout() -> void:
+	if current_status != Status.MOVE:
+		return
+	current_status = Status.TELEGRAPH
+	sprites.modulate = Color.YELLOW
+	await get_tree().create_timer(0.4).timeout
+	if current_status != Status.TELEGRAPH:
+		return
+	current_status = Status.ATTACK
+	sprites.modulate = base_color
+	await perform_attack()
+	if current_status == Status.ATTACK:
+		current_status = Status.MOVE
+
+func spawn_projectile(dir: Vector2):
+	if projectile == null:
+		return
+	var shot = projectile.instantiate()
+	get_tree().current_scene.add_child(shot)
+	shot.global_position = global_position + Vector2(0,20)
+	shot.direction = dir
+	
+func perform_attack():
+	if current_phase == Phase.PHASE_1:
+		var player = get_tree().get_first_node_in_group("player")
+		var boss_position = global_position + Vector2(0,20)
+		var attack_dir: Vector2
+		if player != null:
+			attack_dir = (player.global_position - boss_position).normalized()
+		else:
+			attack_dir = Vector2.DOWN
+		for i in range(5):
+				if current_status != Status.ATTACK:
+					return
+				spawn_projectile(attack_dir)
+				await get_tree().create_timer(0.1).timeout

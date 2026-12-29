@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c12qy61h61hxo" path="res://sprites/boss_spritesheet.png" id="1_kjr47"]
 [ext_resource type="Script" uid="uid://ckkvc3kk7qhdp" path="res://scripts/boss.gd" id="1_p3s3x"]
+[ext_resource type="PackedScene" uid="uid://d0c2gr6uq0kfa" path="res://nodes/boss_projectile.tscn" id="2_1u8du"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3s3x"]
 radius = 17.0
@@ -152,6 +153,7 @@ _data = {
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_p3s3x")
+projectile = ExtResource("2_1u8du")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055530674]
 rotation = 1.5707964
@@ -221,3 +223,9 @@ region_rect = Rect2(0, 1296, 704, 192)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=120300615]
 libraries/ = SubResource("AnimationLibrary_p3s3x")
 autoplay = &"Idle"
+
+[node name="Attacktimer" type="Timer" parent="." unique_id=2111333691]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Attacktimer" to="." method="_on_attacktimer_timeout"]
