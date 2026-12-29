@@ -60,7 +60,8 @@ func take_damage(amount: float):
 	if current_status == Status.MOVE:
 		sprites.modulate = Color.RED
 		await get_tree().create_timer(0.1).timeout
-		sprites.modulate = base_color
+		if current_status == Status.MOVE:
+			sprites.modulate = base_color
 	
 func _ready() -> void:
 	current_hp = max_hp

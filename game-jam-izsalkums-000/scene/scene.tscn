@@ -146,6 +146,7 @@ sources/0 = SubResource("TileSetAtlasSource_m0f7k")
 [node name="menu button" parent="." unique_id=818145905 instance=ExtResource("5_sol34")]
 
 [node name="healthbar_boss" parent="." unique_id=632229010 instance=ExtResource("3_vr40t")]
+layer = 1
 
 [node name="healthbar_player" parent="." unique_id=1321024772 instance=ExtResource("4_3sd7b")]
 
