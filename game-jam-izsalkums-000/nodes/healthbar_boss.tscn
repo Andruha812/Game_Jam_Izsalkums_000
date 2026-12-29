@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://c2b55r2muijwa"]
 
+[ext_resource type="Script" uid="uid://crk82bifp6gbu" path="res://scripts/healthbar_boss.gd" id="1_usqqo"]
+
 [node name="healthbar_boss" type="CanvasLayer" unique_id=632229010]
-layer = -1
+script = ExtResource("1_usqqo")
 
 [node name="Control" type="Control" parent="." unique_id=236703385]
 layout_mode = 3
@@ -19,3 +21,4 @@ offset_left = -20.0
 offset_right = 606.0
 offset_bottom = 27.0
 grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
