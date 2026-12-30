@@ -18,26 +18,43 @@ var invincible: bool = false
 var base_color = Color.WHITE
 @onready var animation: AnimationPlayer = $AnimationPlayer
 @onready var sprites: Node2D = $Sprites
+@onready var body_node: Sprite2D = sprites.get_node("Body")
+@onready var hat_node: Sprite2D = body_node.get_node("Hat")
 @onready var attacktimer: Timer = $Attacktimer
-
 
 enum Phase{PHASE_1, PHASE_2, PHASE_3}
 enum Status{MOVE, PHASE_CHANGE, DEAD, TELEGRAPH, ATTACK}
 var current_phase: Phase = Phase.PHASE_1
 var current_status: Status = Status.MOVE
 
+func drop_hat() -> void:
+	var start_pos: Vector2 = hat_node.global_position
+	var parent_node := hat_node.get_parent()
+	if parent_node != null:
+		parent_node.remove_child(hat_node)
+	get_tree().current_scene.add_child(hat_node)
+	hat_node.global_position = start_pos
+	hat_node.scale = Vector2(0.15, 0.15)
+	
+	var tween := create_tween()
+	tween.tween_property(hat_node, "global_position:y", start_pos.y + 30, 0.45)
+	tween.tween_property(hat_node, "modulate", Color.TRANSPARENT, 5)
+
 func change_phase(new_phase: Phase):
 	current_phase = new_phase
 	phase_change.emit(current_phase)
-	if new_phase == Phase.PHASE_2:
-		base_color = Color.ORANGE
-		attacktimer.wait_time = 1.6
-	elif new_phase == Phase.PHASE_3:
-		base_color = Color.ORANGE_RED
-		attacktimer.wait_time = 1.2
 	invincible = true
 	current_status = Status.PHASE_CHANGE
-	sprites.modulate = Color.RED
+	sprites.modulate = base_color
+	animation.play("phase_switch")
+	body_node.frame += 1
+	hat_node.frame += 1
+	if new_phase == Phase.PHASE_2:
+		attacktimer.wait_time = 1.6
+	elif new_phase == Phase.PHASE_3:
+		attacktimer.wait_time = 1.2
+		hat_node.z_index =  body_node.z_index - 1
+		drop_hat()
 	await get_tree().create_timer(1.0).timeout
 	if current_status == Status.DEAD:
 		return
@@ -101,7 +118,7 @@ func _physics_process(_delta: float) -> void:
 		if animation.current_animation != "Walk" or animation.get_playing_speed() <= 0:
 			animation.play("Walk")
 	else:
-		if animation.current_animation!="Idle" && current_status != Status.ATTACK:
+		if animation.current_animation!="Idle" && current_status != Status.ATTACK && current_status != Status.PHASE_CHANGE:
 			animation.play("Idle")
 	if position.x <= min_x:
 		position.x = min_x
