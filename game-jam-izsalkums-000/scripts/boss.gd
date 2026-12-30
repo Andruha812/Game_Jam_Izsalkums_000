@@ -11,6 +11,7 @@ signal dead
 @export var max_x: float = 110
 @export var max_hp: float = 300
 @export var projectile: PackedScene
+@export var big_projectile: PackedScene
 var direction: bool = false #true pa labi #false pa kreisi
 var current_hp: float
 var invincible: bool = false 
@@ -30,8 +31,10 @@ func change_phase(new_phase: Phase):
 	phase_change.emit(current_phase)
 	if new_phase == Phase.PHASE_2:
 		base_color = Color.ORANGE
+		attacktimer.wait_time = 1.6
 	elif new_phase == Phase.PHASE_3:
 		base_color = Color.ORANGE_RED
+		attacktimer.wait_time = 1.2
 	invincible = true
 	current_status = Status.PHASE_CHANGE
 	sprites.modulate = Color.RED
@@ -92,11 +95,13 @@ func _physics_process(_delta: float) -> void:
 		velocity.x = 0
 	move_and_slide()
 	if velocity.x > 0:
-		animation.play_backwards("Walk")
+		if animation.current_animation != "Walk" or animation.get_playing_speed() >= 0:
+			animation.play_backwards("Walk")
 	elif velocity.x < 0:
-		animation.play("Walk")
+		if animation.current_animation != "Walk" or animation.get_playing_speed() <= 0:
+			animation.play("Walk")
 	else:
-		if animation.current_animation!="Idle":
+		if animation.current_animation!="Idle" && current_status != Status.ATTACK:
 			animation.play("Idle")
 	if position.x <= min_x:
 		position.x = min_x
@@ -109,7 +114,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		take_damage(35)
 		print(current_hp)
-		print(current_phase)
+		print("Bosa faze ir:",current_phase)
 
 
 func _on_attacktimer_timeout() -> void:
@@ -135,16 +140,29 @@ func spawn_projectile(dir: Vector2):
 	shot.direction = dir
 	
 func perform_attack():
+	var player = get_tree().get_first_node_in_group("player")
+	var boss_position = global_position + Vector2(0,20)
+	var attack_dir: Vector2
+	if player != null:
+		attack_dir = (player.global_position - boss_position).normalized()
+	else:
+		attack_dir = Vector2.DOWN
 	if current_phase == Phase.PHASE_1:
-		var player = get_tree().get_first_node_in_group("player")
-		var boss_position = global_position + Vector2(0,20)
-		var attack_dir: Vector2
-		if player != null:
-			attack_dir = (player.global_position - boss_position).normalized()
-		else:
-			attack_dir = Vector2.DOWN
+		animation.play("shoot")
 		for i in range(5):
 				if current_status != Status.ATTACK:
 					return
 				spawn_projectile(attack_dir)
 				await get_tree().create_timer(0.1).timeout
+		animation.play("RESET")
+		animation.advance(0)
+	elif current_phase == Phase.PHASE_2:
+		if big_projectile == null:
+			return
+		var bomb = big_projectile.instantiate()
+		get_tree().current_scene.add_child(bomb)
+		bomb.global_position = boss_position
+		bomb.direction = attack_dir
+		if player != null:
+			var dist = boss_position.distance_to(player.global_position) + 10.0
+			bomb.max_distance = clamp(dist, 60.0, 140.0)

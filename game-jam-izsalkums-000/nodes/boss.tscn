@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c12qy61h61hxo" path="res://sprites/boss_spritesheet.png" id="1_kjr47"]
 [ext_resource type="Script" uid="uid://ckkvc3kk7qhdp" path="res://scripts/boss.gd" id="1_p3s3x"]
 [ext_resource type="PackedScene" uid="uid://d0c2gr6uq0kfa" path="res://nodes/boss_projectile.tscn" id="2_1u8du"]
+[ext_resource type="PackedScene" uid="uid://begfvldf8uk2y" path="res://nodes/boss_big_projectile.tscn" id="3_t5ef3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3s3x"]
 radius = 17.0
@@ -207,6 +208,7 @@ collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_p3s3x")
 projectile = ExtResource("2_1u8du")
+big_projectile = ExtResource("3_t5ef3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055530674]
 rotation = 1.5707964
