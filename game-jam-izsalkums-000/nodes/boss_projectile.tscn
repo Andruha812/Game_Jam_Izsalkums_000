@@ -1,24 +1,75 @@
 [gd_scene format=3 uid="uid://d0c2gr6uq0kfa"]
 
 [ext_resource type="Script" uid="uid://bqdcokbenagma" path="res://scripts/boss_projectile.gd" id="1_7g0wq"]
-[ext_resource type="Texture2D" uid="uid://dfc3hy2u8tngj" path="res://Gatavais_assets_TEST/sprites/fruit.png" id="1_lgib4"]
+[ext_resource type="Texture2D" uid="uid://bufk5hm71dxdt" path="res://sprites/boss_projectile.png" id="2_7g0wq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5nwrp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7g0wq"]
+atlas = ExtResource("2_7g0wq")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3py4"]
+atlas = ExtResource("2_7g0wq")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhm0g"]
+atlas = ExtResource("2_7g0wq")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvly5"]
+atlas = ExtResource("2_7g0wq")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn5i0"]
+atlas = ExtResource("2_7g0wq")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntpgo"]
+atlas = ExtResource("2_7g0wq")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k3cjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7g0wq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3py4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhm0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvly5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pn5i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntpgo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="boss_projectile" type="Area2D" unique_id=821337956]
 collision_layer = 16
 collision_mask = 3
 script = ExtResource("1_7g0wq")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=795632339]
-texture = ExtResource("1_lgib4")
-region_enabled = true
-region_rect = Rect2(0, 32.783844, 15.362888, 15.452751)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1175271897]
 shape = SubResource("CircleShape2D_5nwrp")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=546890083]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1130754243]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_k3cjb")
+autoplay = "default"
+frame_progress = 0.46116278
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
