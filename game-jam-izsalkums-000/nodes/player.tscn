@@ -210,6 +210,8 @@ _data = {
 }
 
 [node name="player" type="CharacterBody2D" unique_id=1794127003 groups=["player"]]
+collision_layer = 2
+collision_mask = 33
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1665597208]
 shape = SubResource("RectangleShape2D_ykwnr")

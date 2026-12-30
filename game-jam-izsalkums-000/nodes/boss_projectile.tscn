@@ -69,7 +69,8 @@ shape = SubResource("CircleShape2D_5nwrp")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_k3cjb")
 autoplay = "default"
-frame_progress = 0.46116278
+frame = 5
+frame_progress = 0.7340185
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

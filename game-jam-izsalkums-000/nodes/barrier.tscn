@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cmu67lw8773i8"]
+
+[ext_resource type="Script" uid="uid://cxr5sy6f0wx1x" path="res://scripts/barrier.gd" id="1_2a175"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nwrp"]
+size = Vector2(320, 6)
+
+[node name="barrier" type="StaticBody2D" unique_id=1001250446]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_2a175")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1203623904]
+shape = SubResource("RectangleShape2D_5nwrp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1459075411]
+offset_left = -160.0
+offset_top = -3.0
+offset_right = 160.0
+offset_bottom = 3.0
+color = Color(0, 0.6452369, 0.64695466, 1)
