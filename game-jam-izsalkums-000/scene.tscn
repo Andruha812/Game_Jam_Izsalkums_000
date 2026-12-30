@@ -169,9 +169,3 @@ position = Vector2(8, -56)
 
 [node name="balva6" parent="." unique_id=1237053491 instance=ExtResource("2_c7c3h")]
 position = Vector2(40, -56)
-
-[node name="player" parent="." unique_id=1794127003 instance=ExtResource("7_fetjp")]
-position = Vector2(0, 38)
-
-[node name="boss" parent="." unique_id=2052340249 instance=ExtResource("6_3c50b")]
-position = Vector2(0, -31)
