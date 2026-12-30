@@ -170,7 +170,7 @@ func perform_attack():
 				if current_status != Status.ATTACK:
 					return
 				spawn_projectile(attack_dir)
-				await get_tree().create_timer(0.1).timeout
+				await get_tree().create_timer(0.12).timeout
 		animation.play("RESET")
 		animation.advance(0)
 	elif current_phase == Phase.PHASE_2:
