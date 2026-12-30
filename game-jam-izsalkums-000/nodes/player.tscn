@@ -209,7 +209,7 @@ _data = {
 &"walk_up": SubResource("Animation_sweqy")
 }
 
-[node name="player" type="CharacterBody2D" unique_id=1794127003]
+[node name="player" type="CharacterBody2D" unique_id=1794127003 groups=["player"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1665597208]
 shape = SubResource("RectangleShape2D_ykwnr")
