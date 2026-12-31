@@ -10,13 +10,22 @@ var invincible: bool = false
 signal hp_change_player(hp: float, max_hp: float)
 
 #variablis with other nodes
-@onready var _animated_sprite = $AnimatedSprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 #main movements function (moving on x and y axis)
 func _physics_process(delta) -> void:
 	var direction := Input.get_vector("MoveLeft", "MoveRight","MoveUp", "MoveDown")
 	velocity = direction * SPEED
-	
+	if direction.x < 0:
+		animation_player.play("walk_left")
+	elif direction.x > 0:
+		animation_player.play("walk_right")
+	elif direction.y < 0:
+		animation_player.play("walk_up")
+	elif direction.y > 0:
+		animation_player.play("walk_down")
+	elif direction == Vector2.ZERO:
+		animation_player.play("idle")
 	move_and_slide()
 
 
@@ -35,11 +44,7 @@ func take_damage(amount: float):
 	hp_change_player.emit(current_hp, MaxHP)
 
 # testing with animaitions (doesnt work btw)
-func _process(_delta):
-	if Input.is_action_just_pressed("MoveDown"):
-		_animated_sprite.play("default")
-	else:
-		_animated_sprite.stop()
+
 
 #testing the hp bar (same as for the boss)
 func _unhandled_input(_event: InputEvent) -> void:
