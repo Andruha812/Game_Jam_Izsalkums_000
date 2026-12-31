@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://t8wpewqsrxnw"]
+
+[ext_resource type="Script" uid="uid://b0tlmhprd2hvn" path="res://scripts/boss_laser_drone.gd" id="1_nqf3j"]
+[ext_resource type="Texture2D" uid="uid://bufk5hm71dxdt" path="res://sprites/boss_projectile.png" id="1_t0sds"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqf3j"]
+atlas = ExtResource("1_t0sds")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccc5r"]
+atlas = ExtResource("1_t0sds")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gddix"]
+atlas = ExtResource("1_t0sds")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi8qh"]
+atlas = ExtResource("1_t0sds")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r45wq"]
+atlas = ExtResource("1_t0sds")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmd4o"]
+atlas = ExtResource("1_t0sds")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bni7g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqf3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccc5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gddix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi8qh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r45wq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmd4o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nwrp"]
+size = Vector2(112, 12)
+
+[node name="boss_laser_drone" type="Node2D" unique_id=1241721409]
+script = ExtResource("1_nqf3j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1960379065]
+modulate = Color(0.66928065, 0.35456035, 0.69736814, 1)
+scale = Vector2(0.15, 0.16)
+sprite_frames = SubResource("SpriteFrames_bni7g")
+autoplay = "default"
+frame = 5
+frame_progress = 0.5170702
+
+[node name="LaserPivot" type="Node2D" parent="." unique_id=1321554297]
+visible = false
+
+[node name="Line2D" type="Line2D" parent="LaserPivot" unique_id=1614218134]
+points = PackedVector2Array(0, 0, 110, 0)
+
+[node name="LaserHitbox" type="Area2D" parent="LaserPivot" unique_id=110899297]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaserPivot/LaserHitbox" unique_id=1757005965]
+position = Vector2(55, 0)
+shape = SubResource("RectangleShape2D_5nwrp")
+
+[connection signal="body_entered" from="LaserPivot/LaserHitbox" to="." method="_on_laser_hitbox_body_entered"]

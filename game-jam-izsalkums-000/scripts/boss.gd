@@ -12,6 +12,7 @@ signal dead
 @export var max_hp: float = 300
 @export var projectile: PackedScene
 @export var big_projectile: PackedScene
+@export var laser_drone: PackedScene
 var direction: bool = false #true pa labi #false pa kreisi
 var current_hp: float
 var invincible: bool = false 
@@ -52,7 +53,7 @@ func change_phase(new_phase: Phase):
 	if new_phase == Phase.PHASE_2:
 		attacktimer.wait_time = 1.6
 	elif new_phase == Phase.PHASE_3:
-		attacktimer.wait_time = 1.2
+		attacktimer.wait_time = 2.3
 		hat_node.z_index =  body_node.z_index - 1
 		drop_hat()
 	await get_tree().create_timer(1.0).timeout
@@ -183,3 +184,18 @@ func perform_attack():
 		if player != null:
 			var dist = boss_position.distance_to(player.global_position) + 10.0
 			bomb.max_distance = clamp(dist, 60.0, 140.0)
+	elif current_phase == Phase.PHASE_3:
+		if laser_drone == null:
+			return
+		var offsets: Array[Vector2] = [
+			Vector2(-35,-35),
+			Vector2(35,-35),
+			Vector2(-35,35),
+			Vector2(35,35) 
+			]
+		for offset in offsets:
+			var drone = laser_drone.instantiate()
+			get_tree().current_scene.add_child(drone)
+			drone.global_position = boss_position
+			drone.corner_offset = offset
+			drone.fallback_center = Vector2(0,38)
