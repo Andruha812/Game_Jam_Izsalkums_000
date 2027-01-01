@@ -2,16 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<<< HEAD:game-jam-izsalkums-000/sprites/borders.png.import
 uid="uid://blgugy5vxtyxc"
 path="res://.godot/imported/borders.png-50a63f9a74d2817f4a056348e23f589b.ctex"
+========
+uid="uid://c12qy61h61hxo"
+path="res://.godot/imported/boss_spritesheet.png-ab33ff6f1f2efc94276247a0d0ac2de3.ctex"
+>>>>>>>> 3aaa5d221ebd044c39dc6e42380f39f1162016fb:game-jam-izsalkums-000/sprites/boss_spritesheet.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
+<<<<<<<< HEAD:game-jam-izsalkums-000/sprites/borders.png.import
 source_file="res://sprites/borders.png"
 dest_files=["res://.godot/imported/borders.png-50a63f9a74d2817f4a056348e23f589b.ctex"]
+========
+source_file="res://sprites/boss_spritesheet.png"
+dest_files=["res://.godot/imported/boss_spritesheet.png-ab33ff6f1f2efc94276247a0d0ac2de3.ctex"]
+>>>>>>>> 3aaa5d221ebd044c39dc6e42380f39f1162016fb:game-jam-izsalkums-000/sprites/boss_spritesheet.png.import
 
 [params]
 

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://tikk2par6xth"]
+
+[ext_resource type="Texture2D" uid="uid://djc3gndvlhv6g" path="res://Gatavais_assets_TEST/sprites/coin.png" id="1_wpddk"]
+
+[node name="menu button" type="CanvasLayer" unique_id=818145905]
+layer = -1
+
+[node name="Control" type="Control" parent="." unique_id=142505489]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="Control" unique_id=846456638]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 24.0
+icon = ExtResource("1_wpddk")
+flat = true
