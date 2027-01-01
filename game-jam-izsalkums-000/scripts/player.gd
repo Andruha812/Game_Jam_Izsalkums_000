@@ -10,6 +10,8 @@ var invincible: bool = false
 signal hp_change_player(hp: float, max_hp: float)
 
 #variablis with other nodes
+
+const player_projectile = preload("res://scene/player_projectile.tscn")
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 #main movements function (moving on x and y axis)
@@ -26,6 +28,10 @@ func _physics_process(delta) -> void:
 		animation_player.play("walk_down")
 	elif direction == Vector2.ZERO:
 		animation_player.play("idle")
+	
+	if Input.is_action_just_pressed("Projectile Attack"):
+		projectileShot()
+	
 	move_and_slide()
 
 
@@ -45,6 +51,13 @@ func take_damage(amount: float):
 
 # testing with animaitions (doesnt work btw)
 
+func projectileShot():
+	var player_projectile_instance = player_projectile.instantiate()
+	get_tree().root.add_child(player_projectile_instance)
+	var dir = (get_global_mouse_position() - global_position).normalized()
+	player_projectile_instance.global_position = global_position
+	player_projectile_instance.rotation = dir.angle()
+	player_projectile_instance.velocity = dir * 200
 
 #testing the hp bar (same as for the boss)
 func _unhandled_input(_event: InputEvent) -> void:
