@@ -22,11 +22,22 @@ var base_color = Color.WHITE
 @onready var body_node: Sprite2D = sprites.get_node("Body")
 @onready var hat_node: Sprite2D = body_node.get_node("Hat")
 @onready var attacktimer: Timer = $Attacktimer
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 enum Phase{PHASE_1, PHASE_2, PHASE_3}
 enum Status{MOVE, PHASE_CHANGE, DEAD, TELEGRAPH, ATTACK}
 var current_phase: Phase = Phase.PHASE_1
 var current_status: Status = Status.MOVE
+
+func die():
+	collision_shape_2d.set_deferred("disabled", true)
+	await get_tree().create_timer(1.0).timeout
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(sprites, "modulate", Color.TRANSPARENT, 1)
+	tween.tween_property(sprites, "scale", Vector2.ZERO, 1)
+	await  tween.finished
+	queue_free()
 
 func drop_hat() -> void:
 	var start_pos: Vector2 = hat_node.global_position
@@ -73,7 +84,7 @@ func take_damage(amount: float):
 		attacktimer.stop()
 		hp_change.emit(current_hp, max_hp)
 		dead.emit()
-		print("Miris!")
+		die()
 		return
 	else:
 		var hp_ratio = current_hp / max_hp
