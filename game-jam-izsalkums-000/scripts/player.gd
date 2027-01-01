@@ -1,10 +1,16 @@
 extends CharacterBody2D
 
 #Variables
-const SPEED = 100.0
+const DASH_SPEED = 250.0
+const DASH_TIME = 0.15
+const DASH_COOLDOWN = 1
+var SPEED = 100.0
 @export var MaxHP = 100.0
 var current_hp: float
 var invincible: bool = false 
+var dash_direction = Vector2.ZERO
+var dash_time_left := 0.0
+var dash_cooldown_left := 0.0
 
 #signals
 signal hp_change_player(hp: float, max_hp: float)
@@ -32,6 +38,24 @@ func _physics_process(delta) -> void:
 	if Input.is_action_just_pressed("Projectile Attack"):
 		projectileShot()
 	
+	
+	dash_cooldown_left -= delta
+
+	# did use ai for this part
+	if Input.is_action_just_pressed("I-frame dodge") and dash_cooldown_left <= 0 and direction != Vector2.ZERO:
+		dash_direction = direction.normalized()
+		dash_time_left = DASH_TIME
+		dash_cooldown_left = DASH_COOLDOWN
+		invincible = true
+
+	if dash_time_left > 0:
+		dash_time_left -= delta
+		velocity = dash_direction * DASH_SPEED
+		if dash_time_left <= 0:
+			invincible = false
+	else:
+		velocity = direction * SPEED
+	
 	move_and_slide()
 
 
@@ -49,8 +73,7 @@ func take_damage(amount: float):
 	current_hp -= amount
 	hp_change_player.emit(current_hp, MaxHP)
 
-# testing with animaitions (doesnt work btw)
-
+# Projectile function tutorial video helped so figure it out as you go?
 func projectileShot():
 	var player_projectile_instance = player_projectile.instantiate()
 	get_tree().root.add_child(player_projectile_instance)
