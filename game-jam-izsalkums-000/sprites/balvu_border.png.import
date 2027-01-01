@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmpnhh7ftnhdk"
-path="res://.godot/imported/balvu_border.png-322e95703ae1991a8cb7a2bb9198a21d.ctex"
+path="res://.godot/imported/balvu_border.png-9c304843aa819d41dde78b424fcccba4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scene_sprites/balvu_border.png"
-dest_files=["res://.godot/imported/balvu_border.png-322e95703ae1991a8cb7a2bb9198a21d.ctex"]
+source_file="res://sprites/balvu_border.png"
+dest_files=["res://.godot/imported/balvu_border.png-9c304843aa819d41dde78b424fcccba4.ctex"]
 
 [params]
 
