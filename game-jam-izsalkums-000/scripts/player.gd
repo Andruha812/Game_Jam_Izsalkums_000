@@ -24,16 +24,17 @@ const player_projectile = preload("res://scene/player_projectile.tscn")
 func _physics_process(delta) -> void:
 	var direction := Input.get_vector("MoveLeft", "MoveRight","MoveUp", "MoveDown")
 	velocity = direction * SPEED
-	if direction.x < 0:
-		animation_player.play("walk_left")
-	elif direction.x > 0:
-		animation_player.play("walk_right")
-	elif direction.y < 0:
-		animation_player.play("walk_up")
-	elif direction.y > 0:
-		animation_player.play("walk_down")
-	elif direction == Vector2.ZERO:
-		animation_player.play("idle")
+	if dash_time_left <= 0:
+		if direction.x < 0:
+			animation_player.play("walk_left")
+		elif direction.x > 0:
+			animation_player.play("walk_right")
+		elif direction.y < 0:
+			animation_player.play("walk_up")
+		elif direction.y > 0:
+			animation_player.play("walk_down")
+		elif direction == Vector2.ZERO:
+			animation_player.play("idle")
 	
 	if Input.is_action_just_pressed("Projectile Attack"):
 		projectileShot()
@@ -47,6 +48,7 @@ func _physics_process(delta) -> void:
 		dash_time_left = DASH_TIME
 		dash_cooldown_left = DASH_COOLDOWN
 		invincible = true
+		animation_player.play("dash")
 
 	if dash_time_left > 0:
 		dash_time_left -= delta
