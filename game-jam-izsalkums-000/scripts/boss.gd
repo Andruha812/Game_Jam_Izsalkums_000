@@ -13,10 +13,14 @@ signal dead
 @export var projectile: PackedScene
 @export var big_projectile: PackedScene
 @export var laser_drone: PackedScene
+@export var projectile_pickup: PackedScene
 var direction: bool = false #true pa labi #false pa kreisi
 var current_hp: float
 var invincible: bool = false 
 var base_color = Color.WHITE
+var wave_active: bool = false
+var wave_spawning_done: bool = false
+var player_hit_in_wave: bool = false 
 @onready var animation: AnimationPlayer = $AnimationPlayer
 @onready var sprites: Node2D = $Sprites
 @onready var body_node: Sprite2D = sprites.get_node("Body")
@@ -79,6 +83,7 @@ func take_damage(amount: float):
 		return
 	current_hp -= amount
 	if (current_hp <= 0):
+		wave_active = false
 		current_hp=0
 		current_status = Status.DEAD
 		attacktimer.stop()
@@ -99,10 +104,33 @@ func take_damage(amount: float):
 		if current_status == Status.MOVE:
 			sprites.modulate = base_color
 	
+func _on_player_hit():
+	if wave_active == true:
+		player_hit_in_wave = true
+
 func _ready() -> void:
 	current_hp = max_hp
 	hp_change.emit(current_hp, max_hp)
-	
+	var player = get_tree().get_first_node_in_group("player")
+	if player != null && player.has_signal("player_hit") == true:
+		player.player_hit.connect(_on_player_hit)
+
+func spawn_projectile_pickups():
+	if projectile_pickup != null:
+		var pickup = projectile_pickup.instantiate()
+		get_tree().current_scene.add_child(pickup)
+		var x = randf_range(-120.0, 120.0)
+		var y = randf_range(18.0, 66.0)
+		pickup.global_position = Vector2(x, y)
+
+func check_wave_finished():
+	if wave_active == true && wave_spawning_done == true && current_status != Status.DEAD:
+		var boss_attacks = get_tree().get_nodes_in_group("boss_attacks")
+		if boss_attacks.is_empty():
+			wave_active = false
+			if player_hit_in_wave == false:
+				spawn_projectile_pickups()
+
 func _physics_process(_delta: float) -> void:
 	velocity.y = 0
 	if current_status == Status.MOVE:
@@ -138,16 +166,14 @@ func _physics_process(_delta: float) -> void:
 	elif position.x >= max_x:
 		position.x = max_x
 		direction = false
+	check_wave_finished()
 
 func _unhandled_input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
-		take_damage(35)
-		print(current_hp)
-		print("Bosa faze ir:",current_phase)
+	pass
 
 
 func _on_attacktimer_timeout() -> void:
-	if current_status != Status.MOVE:
+	if current_status != Status.MOVE or wave_active == true:
 		return
 	current_status = Status.TELEGRAPH
 	sprites.modulate = Color.YELLOW
@@ -156,7 +182,12 @@ func _on_attacktimer_timeout() -> void:
 		return
 	current_status = Status.ATTACK
 	sprites.modulate = base_color
+	wave_active = true
+	wave_spawning_done = false
+	player_hit_in_wave = false
 	await perform_attack()
+	if current_status != Status.DEAD:
+		wave_spawning_done = true
 	if current_status == Status.ATTACK:
 		current_status = Status.MOVE
 

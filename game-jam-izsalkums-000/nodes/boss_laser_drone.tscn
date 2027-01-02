@@ -56,7 +56,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5nwrp"]
 size = Vector2(112, 12)
 
-[node name="boss_laser_drone" type="Node2D" unique_id=1241721409]
+[node name="boss_laser_drone" type="Node2D" unique_id=1241721409 groups=["boss_attacks"]]
 script = ExtResource("1_nqf3j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1960379065]

@@ -1,22 +1,75 @@
 [gd_scene format=3 uid="uid://dpehq0pkn1prx"]
 
-[ext_resource type="Texture2D" uid="uid://by5fhvv7vm77l" path="res://Gatavais_assets_TEST/sprites/knight.png" id="1_7rf3y"]
 [ext_resource type="Script" uid="uid://1yio0p1d7fps" path="res://scripts/player_projectile.gd" id="1_hkbes"]
+[ext_resource type="Texture2D" uid="uid://bufk5hm71dxdt" path="res://sprites/boss_projectile.png" id="2_hkbes"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hkbes"]
-size = Vector2(9, 6.5)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gxos3"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msj4t"]
+atlas = ExtResource("2_hkbes")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tiup1"]
+atlas = ExtResource("2_hkbes")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qf7o"]
+atlas = ExtResource("2_hkbes")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik5um"]
+atlas = ExtResource("2_hkbes")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3aa52"]
+atlas = ExtResource("2_hkbes")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xm54"]
+atlas = ExtResource("2_hkbes")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_evv3e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msj4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tiup1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qf7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ik5um")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3aa52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xm54")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="PlayerProjectile" type="Area2D" unique_id=1626801131]
 collision_layer = 8
 collision_mask = 4
 script = ExtResource("1_hkbes")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=593499675]
-texture = ExtResource("1_7rf3y")
-region_enabled = true
-region_rect = Rect2(75.981064, 207.95274, 9.06826, 6.945984)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=872611241]
-shape = SubResource("RectangleShape2D_hkbes")
+shape = SubResource("CircleShape2D_gxos3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1604691546]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_evv3e")
+autoplay = "default"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=640476538]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

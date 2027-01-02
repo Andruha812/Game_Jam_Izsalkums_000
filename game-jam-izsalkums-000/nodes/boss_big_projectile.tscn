@@ -57,7 +57,7 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="boss_big_projectile" type="Area2D" unique_id=821337956]
+[node name="boss_big_projectile" type="Area2D" unique_id=821337956 groups=["boss_attacks"]]
 collision_layer = 16
 collision_mask = 3
 script = ExtResource("1_u0oot")

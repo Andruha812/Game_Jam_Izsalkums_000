@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://444x4m7b5nh2"]
+
+[ext_resource type="Script" uid="uid://cvjwjh0jlf1st" path="res://scripts/projectile_pickup.gd" id="1_jpgko"]
+[ext_resource type="Texture2D" uid="uid://bufk5hm71dxdt" path="res://sprites/boss_projectile.png" id="1_oex24"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpgko"]
+atlas = ExtResource("1_oex24")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36g2o"]
+atlas = ExtResource("1_oex24")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uo2j"]
+atlas = ExtResource("1_oex24")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq727"]
+atlas = ExtResource("1_oex24")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctgp"]
+atlas = ExtResource("1_oex24")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1s2q"]
+atlas = ExtResource("1_oex24")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5nwrp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpgko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36g2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uo2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq727")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ctgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1s2q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5nwrp"]
+
+[node name="ProjectilePickup" type="Area2D" unique_id=84008354]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_jpgko")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=533387443]
+z_index = 1
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_5nwrp")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440469593]
+shape = SubResource("CircleShape2D_5nwrp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var fly_speed: float = 320.0
+@export var fly_speed: float = 600.0
 @export var damage: float = 20.0
 @export var fly_duration: float = 0.55
 @export var telegraph_duration: float = 0.6

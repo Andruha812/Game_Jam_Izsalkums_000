@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d0c2gr6uq0kfa" path="res://nodes/boss_projectile.tscn" id="2_1u8du"]
 [ext_resource type="PackedScene" uid="uid://begfvldf8uk2y" path="res://nodes/boss_big_projectile.tscn" id="3_t5ef3"]
 [ext_resource type="PackedScene" uid="uid://t8wpewqsrxnw" path="res://nodes/boss_laser_drone.tscn" id="4_8xlcg"]
+[ext_resource type="PackedScene" uid="uid://444x4m7b5nh2" path="res://scene/projectile_pickup.tscn" id="5_mt0by"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3s3x"]
 radius = 17.0
@@ -253,6 +254,7 @@ script = ExtResource("1_p3s3x")
 projectile = ExtResource("2_1u8du")
 big_projectile = ExtResource("3_t5ef3")
 laser_drone = ExtResource("4_8xlcg")
+projectile_pickup = ExtResource("5_mt0by")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055530674]
 rotation = 1.5707964
